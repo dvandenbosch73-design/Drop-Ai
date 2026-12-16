@@ -27,6 +27,8 @@ DropAI is een Nederlands dropshipping-project in de vorm van een side project. S
 | `/home/team/shared/*.md` | Bedrijfsdocumenten: kostentabel, aanbod, onderzoek, besluiten. Buiten dit repo. |
 | `/home/team/shared/skills` | Gedeelde vaardigheden (site-conventies, Nederlandse onderzoeksbronnen). |
 | `/home/team/shared/preview` | Schermafbeeldingen voor de eigenaar. |
+| `team/agents/` | Per agent een rolopdracht die als systeemtekst te gebruiken is. |
+| `team/tools.md` | Middelen en rechten per rol, en wat daarvan onbekend is. |
 
 ## Vaste regels van de eigenaar
 
