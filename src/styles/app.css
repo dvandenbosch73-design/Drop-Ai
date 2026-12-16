@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #06070a;
+  --color-panel: #0b0d12;
+  --color-raised: #10131a;
+  --color-line: #1c212a;
+  --color-line-soft: #151920;
+
+  /* Ink */
+  --color-ink: #eef1f6;
+  --color-muted: #8b93a4;
+  --color-faint: #5b6373;
+
+  /* One confident accent, plus semantic status colours */
+  --color-accent: #7c6cff;
+  --color-accent-soft: #ab9fff;
+  --color-good: #35d39c;
+  --color-warn: #f2b13c;
+  --color-bad: #f2697f;
+
+  /* Public interest pages — light paper surface, same brand violet */
+  --color-paper: #faf8f3;
+  --color-paper-soft: #f2eee5;
+  --color-paper-card: #ffffff;
+  --color-paper-line: #e4dfd3;
+  --color-paper-line-soft: #eeeae1;
+  --color-paper-ink: #1e2126;
+  --color-paper-muted: #565f6b;
+  --color-paper-faint: #79818d;
+  --color-brand: #5b48e8;
+  --color-brand-dark: #4636c9;
+  --color-brand-tint: #efe9ff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #262b36 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #262b36;
+    border-radius: 999px;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ *
+ * Public interest pages (/ , /trampoline-onderdeel, /levering-en-retour,
+ * /over-dropai, /privacy). The console keeps the dark canvas above; these
+ * pages sit on paper and opt out of the dark colour scheme.
+ * ------------------------------------------------------------------ */
+
+@layer base {
+  .public-surface {
+    background-color: var(--color-paper);
+    color: var(--color-paper-ink);
+    color-scheme: light;
+  }
+
+  .public-surface :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .public-surface ::selection {
+    background: color-mix(in oklab, var(--color-brand) 25%, transparent);
+  }
+
+  .public-surface * {
+    scrollbar-color: #cfc9bb transparent;
+  }
+}
